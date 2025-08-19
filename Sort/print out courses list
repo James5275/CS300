@@ -1,0 +1,68 @@
+void courseSort() {
+    //initalize min
+    int min;
+
+    //check size and set size to course.size
+    unsigned int size_t = courses.size();
+
+    //loop though position within courses vector
+    for (unsigned int pos = 0; pos < size_t; pos++) {
+        //set min to pos 
+        min = pos;
+        //loop over remaining elements to the right of the position 
+        for (unsigned int i = pos + 1; i < size_t; i++) {
+            //if element course number is less then min 
+            if (courses[i].courseNumber < courses[min].courseNumber) {
+                //this element is the min 
+                min = i;
+            }
+        }
+        //swap the current with the smaller one found
+        if (min != pos) {
+            swap(courses[pos], courses[min]);
+        }
+    }
+}
+
+void PrintAll() {
+    //looping though each item in the courses vector and printing them
+    for (int i = 0; i < courses.size(); i++) {
+        cout << courses[i].courseNumber << ", " << courses[i].courseName << endl;
+    }
+    cout << endl;
+}
+
+void searchCourse() {
+    //initalize courseKey to search for 
+    string courseKey;
+    cout << "What course do you want to know about? ";
+    cin >> courseKey;
+
+    //convert the letters in string from lower case to capitalized
+    for (char& c : courseKey) {
+        if (isalpha(c)) {
+            c = toupper(c);
+        }
+    }
+    // loop though to find course
+    for (int i = 0; i < courses.size(); i++) {
+        //if equal to the course Key 
+        if (courseKey == courses[i].courseNumber) {
+            //print course
+            cout << courses[i].courseNumber << ", " << courses[i].courseName << endl;
+            // if course has prerequsits print them
+            if (courses[i].prerequsits.size() > 0) {
+                cout << "Prerequisites: ";
+                //loop though the prereq vector
+                for (int j = 0; j < courses[i].prerequsits.size() - 1; j++) {
+                    cout << courses[i].prerequsits[j] << ", ";
+                }
+                //dont print the comma if its the last one
+                cout << courses[i].prerequsits[courses[i].prerequsits.size() -1];
+                cout << endl;
+            }
+        }
+    }
+    cout << endl;
+}
+
